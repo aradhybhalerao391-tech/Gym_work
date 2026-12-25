@@ -1,0 +1,59 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Next.js
+.next/
+out/
+.turbo/
+*.tsbuildinfo
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local data and generated media
+.local/
+tmp/
+temp/
+uploads/
+*.sqlite
+*.sqlite3
+*.db
+postgres-data/
+redis-data/
+minio-data/
+
+# Generated contracts and artifacts
+packages/shared-types/src/generated/
+backend/openapi.json
+backend/ml/artifacts/
+!backend/ml/artifacts/.gitkeep
+
+# Logs and OS files
+*.log
+logs/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Test output
+playwright-report/
+test-results/
+blob-report/
+
+# Private review assets
+assets/brand/review/
+assets/brand/derived-private/

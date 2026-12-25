@@ -1,0 +1,24 @@
+{
+  "name": "ROYAL GYM — Member Portal",
+  "short_name": "RoyalGym Member",
+  "description": "Your gym, privately. Membership, verified attendance, workouts, progress, and support.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#1e1e2f",
+  "background_color": "#1e1e2f",
+  "icons": [
+    {"src": "/brand/logo.jpeg", "sizes": "192x192", "type": "image/jpeg"},
+    {"src": "/brand/logo.jpeg", "sizes": "512x512", "type": "image/jpeg"}
+  ],
+  "shortcuts": [
+    {
+      "name": "Check-in",
+      "short_name": "Check-in",
+      "url": "/attendance/qr-checkin",
+      "description": "Mark your attendance"
+    }
+  ],
+  "prefer_related_applications": false,
+  "background_mask": "#1e1e2f"
+}

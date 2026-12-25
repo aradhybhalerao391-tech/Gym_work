@@ -1,0 +1,60 @@
+[project]
+name = "royal-gym"
+version = "0.1.0"
+description = "ROYAL GYM modular monolith backend, workers and ML"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "sqlalchemy>=2.0.36",
+    "psycopg[binary]>=3.2",
+    "alembic>=1.14",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.6",
+    "email-validator>=2.2",
+    "argon2-cffi>=23.1",
+    "pyotp>=2.9",
+    "cryptography>=43",
+    "redis>=5.2",
+    "httpx>=0.28",
+    "python-multipart>=0.0.17",
+    "reportlab>=4.2",
+    "pillow>=11",
+    "scikit-learn>=1.6",
+    "numpy>=2.1",
+    "joblib>=1.4",
+    "python-dateutil>=2.9",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "time-machine>=2.16",
+    "ruff>=0.17.8",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+target-version = "py313"
+line-length = 160
+extend-exclude = [".local", ".venv", "node_modules", ".next"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B", "SIM", "RUF"]
+ignore = [
+    "B008",   # FastAPI dependency injection in parameter defaults
+    "RUF001", # Ambiguous unicode characters (en dashes, currency symbols) are intentional in copy
+    "RUF002",
+    "RUF003",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"packages/database/rg_db/models.py" = ["F405"]  # enum star-import with explicit __all__-style re-export
+
+[tool.pytest.ini_options]
+pythonpath = ["backend/api", "backend/workers", "backend/ml", "packages/database", "."]
+testpaths = ["backend/tests"]
+markers = ["integration: requires PostgreSQL and Redis"]
+addopts = "-q"

@@ -1,0 +1,26 @@
+{
+  "name": "royal-gym",
+  "version": "3.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:member": "npm run dev --workspace @royal-gym/member",
+    "dev:owner": "npm run dev --workspace @royal-gym/owner",
+    "dev": "node scripts/dev.mjs",
+    "build": "npm run build --workspace @royal-gym/member && npm run build --workspace @royal-gym/owner",
+    "typecheck": "npm run typecheck --workspace @royal-gym/member && npm run typecheck --workspace @royal-gym/owner",
+    "lint": "npm run lint --workspace @royal-gym/member && npm run lint --workspace @royal-gym/owner",
+    "test": "npm run test --workspaces --if-present",
+    "db:migrate": "uv run alembic -c packages/database/alembic.ini upgrade head",
+    "seed:dev": "uv run python scripts/seed_dev.py"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.7",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^15.5.31",
+    "typescript": "^5.9.2"
+  }
+}

@@ -1,0 +1,337 @@
+:root {
+  /* ROYAL GYM — Imperial Noir palette */
+  --rg-midnight: #08090B;
+  --rg-obsidian: #08090B;
+  --rg-ink: #0B0C0F;
+  --rg-charcoal: #141518;
+  --rg-graphite: #25272B;
+  --rg-gold: #E5B94F;
+  --rg-gold-hover: #F2CC70;
+  --rg-royal-gold: #B8862B;
+  --rg-bronze: #7C5A22;
+  --rg-ivory: #F5F0E6;
+  --rg-ivory-dim: #D8D2C5;
+  --rg-stone: #A19B8E;
+  --rg-stone-dim: #726E64;
+
+  /* Surfaces and hairlines */
+  --rg-surface: #08090B;
+  --rg-surface-raised: #0F1013;
+  --rg-surface-elevated: #15161A;
+  --rg-surface-inset: #0A0B0D;
+  --rg-surface-hover: #18191D;
+  --rg-border: rgba(245, 240, 230, 0.085);
+  --rg-border-strong: rgba(245, 240, 230, 0.17);
+  --rg-border-gold: rgba(229, 185, 79, 0.38);
+  --rg-gold-wash: rgba(229, 185, 79, 0.075);
+  --rg-overlay: rgba(3, 4, 5, 0.8);
+  --rg-focus: #E5B94F;
+
+  /* Functional status colors (always paired with icon + text label) */
+  --rg-success: #8CB89A;
+  --rg-warning: #E4A857;
+  --rg-danger: #E27C7C;
+  --rg-info: #93B3D4;
+  --rg-crimson: #7A1F2B;
+
+  /* Typography */
+  --rg-font-display: var(--font-display, "Cormorant Garamond", Georgia, "Times New Roman", serif);
+  --rg-font-sans: var(--font-sans, "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif);
+  --rg-font-numeric: var(--font-numeric, "Bebas Neue", "Oswald", "Arial Narrow", sans-serif);
+  --rg-font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* Radii — restrained, couture-sharp corners */
+  --rg-radius-xs: 2px;
+  --rg-radius-sm: 4px;
+  --rg-radius-md: 6px;
+  --rg-radius-lg: 10px;
+
+  /* Motion */
+  --rg-dur-fast: 140ms;
+  --rg-dur-base: 200ms;
+  --rg-dur-moderate: 320ms;
+  --rg-dur-slow: 520ms;
+  --rg-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --rg-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Elevation */
+  --rg-shadow-overlay: 0 32px 80px rgba(0, 0, 0, 0.62), 0 2px 0 rgba(245, 240, 230, 0.04) inset;
+  --rg-shadow-panel: 0 1px 0 rgba(245, 240, 230, 0.03) inset, 0 18px 40px -28px rgba(0, 0, 0, 0.7);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+  background-color: var(--rg-midnight);
+}
+
+html,
+body {
+  background-color: var(--rg-midnight);
+  color: var(--rg-ivory);
+  font-family: var(--rg-font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-feature-settings: "ss01" 1, "cv11" 1;
+  background-image:
+    radial-gradient(1100px 560px at 88% -8%, rgba(184, 134, 43, 0.07), transparent 62%),
+    radial-gradient(900px 520px at -8% 108%, rgba(37, 39, 43, 0.55), transparent 60%);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: rgba(229, 185, 79, 0.9);
+  color: #08090B;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--rg-graphite) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--rg-graphite);
+  border-radius: 99px;
+  border: 2px solid var(--rg-midnight);
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Numerals */
+.rg-tnum {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+/* Editorial serif display — use for page titles, hero statements, pull quotes */
+.rg-display {
+  font-family: var(--rg-font-display);
+  font-weight: 600;
+  letter-spacing: -0.018em;
+  line-height: 1;
+}
+
+.rg-serif-italic {
+  font-family: var(--rg-font-display);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* Athletic condensed statement — wordmark, monuments, big numbers */
+.rg-numeric {
+  font-family: var(--rg-font-numeric);
+  font-weight: 400;
+  letter-spacing: 0.018em;
+  line-height: 0.92;
+}
+
+.rg-mono {
+  font-family: var(--rg-font-mono);
+}
+
+/* Small-caps editorial label */
+.rg-eyebrow {
+  font-family: var(--rg-font-sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* Fine gold-to-transparent hairline */
+.rg-hairline {
+  height: 1px;
+  border: 0;
+  background: linear-gradient(90deg, var(--rg-gold), rgba(229, 185, 79, 0.12) 34%, transparent 78%);
+}
+
+.rg-hairline-neutral {
+  height: 1px;
+  border: 0;
+  background: var(--rg-border);
+}
+
+/* Subtle paper grain for editorial surfaces */
+.rg-grain {
+  position: relative;
+}
+
+.rg-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Shared entrance animations for overlays and surfaces */
+@keyframes rg-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes rg-overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes rg-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes rg-drawer-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes rg-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rg-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.rg-animate-overlay {
+  animation: rg-overlay-in var(--rg-dur-base) var(--rg-ease) both;
+}
+
+.rg-animate-panel {
+  animation: rg-panel-in var(--rg-dur-moderate) var(--rg-ease) both;
+}
+
+.rg-animate-drawer {
+  animation: rg-drawer-in var(--rg-dur-moderate) var(--rg-ease) both;
+}
+
+.rg-animate-toast {
+  animation: rg-toast-in var(--rg-dur-moderate) var(--rg-ease) both;
+}
+
+.rg-skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(245, 240, 230, 0.045) 25%,
+    rgba(245, 240, 230, 0.09) 37%,
+    rgba(245, 240, 230, 0.045) 63%
+  );
+  background-size: 200% 100%;
+  animation: rg-shimmer 1.8s linear infinite;
+}
+
+/* Focus */
+.rg-focus-ring:focus-visible,
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--rg-focus);
+  outline-offset: 2px;
+}
+
+.rg-skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 1000;
+  background: var(--rg-gold);
+  color: var(--rg-midnight);
+  padding: 8px 14px;
+  border-radius: var(--rg-radius-sm);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.rg-skip-link:focus {
+  left: 12px;
+}
+
+.rg-hatched {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(228, 168, 87, 0.28),
+    rgba(228, 168, 87, 0.28) 4px,
+    rgba(228, 168, 87, 0.08) 4px,
+    rgba(228, 168, 87, 0.08) 8px
+  );
+}
+
+/* Link underline flourish */
+.rg-link {
+  color: var(--rg-gold);
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size var(--rg-dur-base) var(--rg-ease), color var(--rg-dur-fast) var(--rg-ease);
+}
+
+.rg-link:hover {
+  color: var(--rg-gold-hover);
+  background-size: 100% 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

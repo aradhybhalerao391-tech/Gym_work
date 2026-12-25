@@ -1,0 +1,37 @@
+{
+  "name": "@royal-gym/member",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@royal-gym/shared-types": "*",
+    "@royal-gym/ui": "*",
+    "@royal-gym/validation": "*",
+    "gsap": "^3.15.1",
+    "lucide-react": "^0.475.0",
+    "motion": "^12.4.7",
+    "next": "^15.2.3",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "recharts": "^2.15.1",
+    "three": "^0.188.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.0.14",
+    "@types/node": "^22.13.10",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@types/three": "^0.188.0",
+    "tailwindcss": "^4.0.14",
+    "typescript": "^5.9.2"
+  }
+}
